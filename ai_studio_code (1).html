@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aïsha Diallo — Portfolio | Réseaux, Télécoms & Développement</title>
+    <!-- Polices élégantes : Serif raffinée pour les titres + Sans-serif moderne pour la lecture -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           VARIABLES & PALETTE (Chine Traditionnelle Moderne)
+           ========================================= */
+        :root {
+            --bg-paper: #FAF7F5;         /* Blanc papier de riz */
+            --bg-card: #FFFFFF;          /* Blanc pur */
+            --ink-black: #18181B;        /* Noir encre de Chine */
+            --ink-muted: #52525B;        /* Gris ardoise */
+            --cinnabar: #9E2A2B;         /* Rouge cinabre traditionnel raffiné */
+            --cinnabar-bright: #B91C1C;  /* Rouge vif pour accents */
+            --blossom-pink: #F6E4E8;     /* Rose fleur de prunier très doux */
+            --blossom-accent: #D98FA1;   /* Rose soutenu */
+            --border-subtle: #E7E0DC;    /* Bordure pierre douce */
+            
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* =========================================
+           BASE & RESET
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--ink-black);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Décoration discrète en arrière-plan (fleur de prunier minimaliste) */
+        .bg-blossom-decor {
+            position: fixed;
+            top: -40px;
+            right: -40px;
+            width: 420px;
+            height: 420px;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================================
+           NAVIGATION
+           ========================================= */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250, 247, 245, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sceau rouge traditionnel (Hanko) */
+        .seal-stamp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: var(--cinnabar);
+            color: #FFFFFF;
+            font-family: var(--font-serif);
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 3px;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 8px rgba(158, 42, 43, 0.25);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--ink-muted);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background-color: var(--cinnabar);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--ink-black);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            padding: 96px 0 80px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--blossom-pink);
+            color: var(--cinnabar);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(158, 42, 43, 0.12);
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--cinnabar);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 5vw, 4.4rem);
+            font-weight: 700;
+            line-height: 1.08;
+            color: var(--ink-black);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--cinnabar);
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .hero-bio {
+            font-size: 1.08rem;
+            color: var(--ink-muted);
+            margin-bottom: 34px;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 26px;
+            border-radius: 4px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--ink-black);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--cinnabar);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(158, 42, 43, 0.22);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--ink-black);
+            border: 1px solid var(--ink-black);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--blossom-pink);
+            border-color: var(--cinnabar);
+            color: var(--cinnabar);
+            transform: translateY(-2px);
+        }
+
+        /* Carte identité visuelle côté droit (inspirée des cadres traditionnels) */
+        .hero-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 36px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(24, 24, 27, 0.04);
+        }
+
+        /* Coins géométriques façon fenêtre chinoise fine */
+        .hero-card::before,
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--cinnabar);
+            pointer-events: none;
+        }
+
+        .hero-card::before {
+            top: 10px;
+            left: 10px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .hero-card::after {
+            bottom: 10px;
+            right: 10px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .card-header-art {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .monogram-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blossom-pink), #FFF);
+            border: 1px solid var(--blossom-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--cinnabar);
+        }
+
+        .vertical-accent {
+            writing-mode: vertical-rl;
+            font-family: var(--font-serif);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            border-left: 1px solid var(--blossom-accent);
+            padding-left: 8px;
+        }
+
+        .quick-facts {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .quick-facts li {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--border-subtle);
+        }
+
+        .quick-facts li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .quick-facts span:first-child {
+            color: var(--ink-muted);
+        }
+
+        .quick-facts span:last-child {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        /* =========================================
+           SECTIONS GÉNÉRALES
+           ========================================= */
+        section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        .section-subtitle {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--cinnabar);
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle::before {
+            content: '';
+            display: inline-block;
+            width: 24px;
+            height: 1.5px;
+            background-color: var(--cinnabar);
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            font-weight: 700;
+            color: var(--ink-black);
+        }
+
+        /* =========================================
+           FORMATION (TIMELINE)
+           ========================================= */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+            border-left: 1.5px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .timeline-item {
+            position: relative;
+            background: var(--bg-card);
+            padding: 28px 32px;
+            border: 1px solid var(--border-subtle);
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover {
+            border-color: var(--blossom-accent);
+            transform: translateX(4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -40px;
+            top: 34px;
+            width: 14px;
+            height: 14px;
+            background-color: var(--bg-paper);
+            border: 3px solid var(--cinnabar);
+            border-radius: 50%;
+        }
+
+        .timeline-date {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--cinnabar);
+            background: var(--blossom-pink);
+            padding: 4px 12px;
+            border-radius: 3px;
+            margin-bottom: 12px;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .timeline-place {
+            font-weight: 500;
+            color: var(--ink-muted);
+            margin-bottom: 10px;
+        }
+
+        /* =========================================
+           DISTINCTIONS & PROJETS
+           ========================================= */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .project-card.featured {
+            border-top: 3px solid var(--cinnabar);
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFFBFB 100%);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 36px rgba(24, 24, 27, 0.06);
+        }
+
+        .award-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .badge-gold {
+            background-color: var(--cinnabar);
+            color: #FFF;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 3px;
+        }
+
+        .badge-bronze {
+            background-color: var(--blossom-pink);
+            color: var(--cinnabar);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 3px;
+        }
+
+        .project-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.25;
+        }
+
+        .project-card p {
+            color: var(--ink-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-tag {
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 4px 10px;
+            background: var(--bg-paper);
+            border: 1px solid var(--border-subtle);
+            color: var(--ink-black);
+        }
+
+        /* =========================================
+           COMPÉTENCES & LANGUES
+           ========================================= */
+        .skills-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .skill-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 36px;
+        }
+
+        .skill-box h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-category {
+            margin-bottom: 24px;
+        }
+
+        .skill-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .skill-category h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--cinnabar);
+            margin-bottom: 12px;
+        }
+
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-pill {
+            padding: 8px 16px;
+            background: var(--bg-paper);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .skill-pill:hover {
+            border-color: var(--cinnabar);
+            background: var(--blossom-pink);
+        }
+
+        /* Liste des langues */
+        .lang-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed var(--border-subtle);
+        }
+
+        .lang-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .lang-name {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lang-native {
+            font-size: 0.82rem;
+            color: var(--cinnabar);
+            background: var(--blossom-pink);
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+
+        .lang-level {
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        /* =========================================
+           CONTACT & FOOTER
+           ========================================= */
+        .contact-box {
+            background: var(--ink-black);
+            color: #FFFFFF;
+            padding: 56px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--cinnabar), var(--blossom-accent), var(--cinnabar));
+        }
+
+        .contact-box h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            margin-bottom: 14px;
+        }
+
+        .contact-box p {
+            color: #D4D4D8;
+            max-width: 520px;
+            margin: 0 auto 32px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .btn-light {
+            background: #FFFFFF;
+            color: var(--ink-black);
+        }
+
+        .btn-light:hover {
+            background: var(--blossom-pink);
+            color: var(--cinnabar);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost-light {
+            background: transparent;
+            color: #FFFFFF;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-ghost-light:hover {
+            border-color: var(--blossom-accent);
+            color: var(--blossom-pink);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            padding: 36px 0;
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* Toast notification pour copie d'email */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--cinnabar);
+            color: #FFFFFF;
+            padding: 12px 22px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            pointer-events: none;
+            z-index: 999;
+            box-shadow: 0 10px 25px rgba(158, 42, 43, 0.3);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animations au défilement */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           RESPONSIVE (Mobile & Tablette)
+           ========================================= */
+        @media (max-width: 860px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 56px 0;
+                gap: 40px;
+            }
+            .skills-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                background: var(--bg-paper);
+                flex-direction: column;
+                padding: 24px;
+                gap: 20px;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .contact-box {
+                padding: 36px 20px;
+            }
+
+            .footer-inner {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Décoration vectorielle subtile : Branche de prunier (Meihua) -->
+    <svg class="bg-blossom-decor" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M400 20C320 60 280 140 200 180C150 205 90 190 40 240" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+        <path d="M260 135C240 90 200 70 160 75" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M180 190C160 230 175 280 140 310" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+        <!-- Fleurs -->
+        <circle cx="160" cy="75" r="14" fill="#9E2A2B"/>
+        <circle cx="200" cy="180" r="18" fill="#9E2A2B"/>
+        <circle cx="140" cy="310" r="12" fill="#D98FA1"/>
+        <circle cx="40" cy="240" r="15" fill="#9E2A2B"/>
+        <circle cx="290" cy="110" r="10" fill="#D98FA1"/>
+    </svg>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="brand">
+                <span class="seal-stamp">AD</span>
+                <span>Aïsha Diallo</span>
+            </a>
+
+            <button class="menu-toggle" aria-label="Ouvrir le menu" onclick="toggleMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#formation" onclick="closeMenu()">Formation</a></li>
+                <li><a href="#distinctions" onclick="closeMenu()">Distinctions & Projets</a></li>
+                <li><a href="#competences" onclick="closeMenu()">Compétences</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="container">
+        <div class="hero">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Étudiante en Réseaux & Télécommunications • ESP Dakar
+                </div>
+                <h1>Aïsha <span>Diallo</span></h1>
+                <p class="hero-bio">
+                    Jeune étudiante passionnée par les nouvelles technologies, je suis animée par une grande curiosité et le désir constant d'apprendre et d'innover. Mon ambition : transformer mes idées en solutions numériques concrètes, alliant rigueur technique et créativité.
+                </p>
+                <div class="hero-actions">
+                    <a href="#distinctions" class="btn btn-primary">
+                        Découvrir mon parcours
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/Aysha086" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+
+            <!-- Carte Profil Visuelle -->
+            <div class="hero-card">
+                <div class="card-header-art">
+                    <div class="monogram-circle">AD</div>
+                    <div class="vertical-accent">Tech & Innovation</div>
+                </div>
+                <ul class="quick-facts">
+                    <li>
+                        <span>Localisation</span>
+                        <span>Dakar, Sénégal</span>
+                    </li>
+                    <li>
+                        <span>Formation actuelle</span>
+                        <span>DUT 1 Réseaux & Télécoms</span>
+                    </li>
+                    <li>
+                        <span>Établissement</span>
+                        <span>ESP de Dakar</span>
+                    </li>
+                    <li>
+                        <span>Distinction majeure</span>
+                        <span style="color: var(--cinnabar);">1ʳᵉ place AASTIC 2026</span>
+                    </li>
+                    <li>
+                        <span>Langues</span>
+                        <span>FR • EN • 中文 • 한국어</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- FORMATION -->
+    <section id="formation">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Parcours Académique</span>
+                <h2 class="section-title">Formation</h2>
+            </div>
+
+            <div class="timeline reveal">
+                <div class="timeline-item">
+                    <span class="timeline-date">2026 — Présent</span>
+                    <h3>DUT 1ʳᵉ année — Réseaux et Télécommunications</h3>
+                    <p class="timeline-place">École Supérieure Polytechnique (ESP) de Dakar</p>
+                    <p style="color: var(--ink-muted); font-size: 0.95rem;">
+                        Acquisition des fondamentaux en architectures réseaux, systèmes de télécommunications, protocoles de communication et programmation appliquée.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-date">2026</span>
+                    <h3>Baccalauréat Série S2 (Sciences Expérimentales)</h3>
+                    <p class="timeline-place">Lycée d'Excellence Privé Birago Diop</p>
+                    <p style="color: var(--ink-muted); font-size: 0.95rem;">
+                        Formation scientifique rigoureuse accompagnée d'une forte implication dans les activités de codage et les compétitions technologiques de l'établissement.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DISTINCTIONS & PROJETS -->
+    <section id="distinctions">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Réalisations & Concours</span>
+                <h2 class="section-title">Distinctions & Projets</h2>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Carte AASTIC -->
+                <article class="project-card featured reveal">
+                    <div>
+                        <div class="award-badges">
+                            <span class="badge-gold">🏆 1ʳᵉ Place — 2026</span>
+                            <span class="badge-bronze">🥉 3ᵉ Place — 2025</span>
+                        </div>
+                        <h3>Concours AASTIC — Catégorie Codage</h3>
+                        <p>
+                            Représentante du <strong>Lycée d'Excellence Privé Birago Diop</strong> lors de deux éditions consécutives. Une belle progression technique m'ayant permis de décrocher la 3ᵉ place en 2025, puis de remporter la <strong>1ʳᵉ place en 2026</strong> face à des candidats talentueux.
+                        </p>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Algorithmique</span>
+                    </div>
+                </article>
+
+                <!-- Carte Pygame -->
+                <article class="project-card reveal">
+                    <div>
+                        <div class="award-badges">
+                            <span class="badge-bronze">Développement Logiciel</span>
+                        </div>
+                        <h3>Création de Jeux 2D avec Pygame</h3>
+                        <p>
+                            Initiation au développement de jeux vidéo en Python. Conception de boucles de jeu, gestion des événements, collisions et interfaces graphiques interactives pour mettre en pratique la logique de programmation.
+                        </p>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pygame</span>
+                        <span class="tech-tag">Logique & Boucles</span>
+                    </div>
+                </article>
+
+                <!-- Carte Web & GitHub -->
+                <article class="project-card reveal">
+                    <div>
+                        <div class="award-badges">
+                            <span class="badge-bronze">Développement Web</span>
+                        </div>
+                        <h3>Interfaces Web & Expérimentations</h3>
+                        <p>
+                            Conception de pages web structurées et esthétiques, en alliant sémantique HTML, mise en page CSS moderne et premières interactions dynamiques en JavaScript. Projets disponibles sur mon espace GitHub.
+                        </p>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">HTML / CSS</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Git & GitHub</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPÉTENCES & LANGUES -->
+    <section id="competences">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Savoir-faire</span>
+                <h2 class="section-title">Compétences & Langues</h2>
+            </div>
+
+            <div class="skills-wrapper">
+                <!-- Compétences Techniques -->
+                <div class="skill-box reveal">
+                    <h3>
+                        Compétences Techniques
+                        <span style="font-size: 0.9rem; color: var(--cinnabar); font-family: var(--font-sans);">Tech</span>
+                    </h3>
+
+                    <div class="skill-category">
+                        <h4>Programmation & Web</h4>
+                        <div class="pill-list">
+                            <span class="skill-pill">Python (Notions)</span>
+                            <span class="skill-pill">HTML5</span>
+                            <span class="skill-pill">CSS3</span>
+                            <span class="skill-pill">JavaScript (Notions)</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Développement & Domaines</h4>
+                        <div class="pill-list">
+                            <span class="skill-pill">Pygame (Initiation jeux)</span>
+                            <span class="skill-pill">Réseaux & Télécoms (DUT 1)</span>
+                            <span class="skill-pill">Résolution de problèmes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Langues -->
+                <div class="skill-box reveal">
+                    <h3>
+                        Langues Pratiquées
+                        <span style="font-size: 0.9rem; color: var(--cinnabar); font-family: var(--font-sans);">语</span>
+                    </h3>
+
+                    <div class="lang-list">
+                        <div class="lang-item">
+                            <span class="lang-name">Français</span>
+                            <span class="lang-level">Courant</span>
+                        </div>
+                        <div class="lang-item">
+                            <span class="lang-name">Anglais</span>
+                            <span class="lang-level">Courant</span>
+                        </div>
+                        <div class="lang-item">
+                            <span class="lang-name">
+                                Mandarin
+                                <span class="lang-native">中文</span>
+                            </span>
+                            <span class="lang-level">Bon niveau</span>
+                        </div>
+                        <div class="lang-item">
+                            <span class="lang-name">
+                                Coréen
+                                <span class="lang-native">한국어</span>
+                            </span>
+                            <span class="lang-level">Notions de base</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="border-top: none; padding-top: 20px;">
+        <div class="container">
+            <div class="contact-box reveal">
+                <h2>Collaborons ensemble</h2>
+                <p>
+                    Vous souhaitez échanger autour d'un projet, d'une opportunité de stage ou de nouvelles technologies ? N'hésitez pas à me contacter.
+                </p>
+                <div class="contact-links">
+                    <a href="mailto:Yeseok24@gmail.com" class="btn btn-light">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        Yeseok24@gmail.com
+                    </a>
+                    <button onclick="copyEmail()" class="btn btn-ghost-light">
+                        Copier l'e-mail
+                    </button>
+                    <a href="https://github.com/Aysha086" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light">
+                        GitHub : Aysha086
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-inner">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span class="seal-stamp" style="width: 24px; height: 24px; font-size: 0.7rem;">AD</span>
+                <span>© 2026 Aïsha Diallo. Tous droits réservés.</span>
+            </div>
+            <span>Conçu avec passion à Dakar, Sénégal.</span>
+        </div>
+    </footer>
+
+    <!-- Notification copie e-mail -->
+    <div id="toast" class="toast">Adresse e-mail copiée : Yeseok24@gmail.com</div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Menu mobile
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function closeMenu() {
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        // Copier l'e-mail dans le presse-papier
+        function copyEmail() {
+            navigator.clipboard.writeText('Yeseok24@gmail.com').then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            });
+        }
+
+        // Animation douce à l'apparition des sections (Scroll Reveal)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
